@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Indie ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+}
+
+.container{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 0 20px rgba(0,0,0,0.2);
+    text-align:center;
+    max-width:800px;
+}
+
+h2{
+    color:#444;
+    line-height:1.6;
+}
+
+.buttons{
+    position:relative;
+    height:220px;
+    margin-top:25px;
+}
+
+button{
+    padding:12px 20px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:15px;
+}
+
+#agree{
+    position:absolute;
+    left:80px;
+    top:80px;
+    background:#4a90e2;
+    color:white;
+}
+
+#good{
+    background:#28a745;
+    color:white;
+}
+
+#disagree{
+    position:absolute;
+    right:80px;
+    top:80px;
+    background:#e74c3c;
+    color:white;
+}
+
+#message{
+    margin-top:20px;
+    font-size:22px;
+    color:#e91e63;
+    font-weight:bold;
+}
+
+.heart{
+    position:fixed;
+    font-size:25px;
+    animation:fall linear infinite;
+    top:-50px;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh);
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h2>
+❤️ Hey Indie ❤️<br><br>
+
+It's me 😊<br><br>
+
+I don’t really know how to put this into perfect words… but I’ve been thinking about you a lot 💭<br><br>
+
+It’s been a while, and I tried to stay distant, but somehow I couldn’t 😅<br><br>
+
+I really miss the connection we had 🌷✨<br><br>
+
+Can we please fix things and make everything feel normal again? 🥺❤️
+</h2>
+
+<div class="buttons">
+    <button id="agree">🙂 I Agree</button>
+
+    <button id="good">
+        ❤️ I Strongly Agree, I've Been Wanting To Say The Same To You ❤️
+    </button>
+
+    <button id="disagree">🙈 I Disagree</button>
+</div>
+
+<div id="message"></div>
+
+</div>
+
+<script>
+const agree = document.getElementById("agree");
+const disagree = document.getElementById("disagree");
+
+function moveButton(button){
+    const x = Math.random() * (window.innerWidth - 250);
+    const y = Math.random() * (window.innerHeight - 100);
+
+    button.style.position = "fixed";
+    button.style.left = x + "px";
+    button.style.top = y + "px";
+}
+
+agree.addEventListener("mouseover", () => moveButton(agree));
+disagree.addEventListener("mouseover", () => moveButton(disagree));
+
+document.getElementById("good").addEventListener("click", function(){
+    document.getElementById("message").innerHTML =
+    "🥹❤️ Thank you, Indie ❤️🥹<br><br>I really hoped you'd feel the same way 🌹✨";
+});
+
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
